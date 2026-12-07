@@ -1,0 +1,13 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Rebirth failed requests output",
+    "description": "The Actor acts on other runs and writes no dataset items. For each target run (from `runIds` and/or runs of `actorOrTaskId` within `dateFrom`/`dateTo`), it pages through the run's default request queue and resets failed requests (more `errorMessages` than `retryCount`) to an unhandled state with `retryCount` 0 and no error messages. Optionally, it then resurrects the affected runs (with `resurrectRunsConcurrency` and an optional `resurrectBuildName`) and waits for them to finish. The changes are visible in the target runs' request queues; this run only keeps per-run statistics.",
+    "properties": {
+        "runsStats": {
+            "type": "string",
+            "title": "Per-run statistics",
+            "description": "The `RUNS_STATS` record in the default key-value store: a JSON object keyed by target run ID, each value `{ \"loaded\": <number of queue requests scanned>, \"rebirth\": <number of failed requests reset> }`. It is saved on the periodic persist-state event, so it may be missing for very short runs or lag slightly behind the final counts.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUNS_STATS"
+        }
+    }
+}

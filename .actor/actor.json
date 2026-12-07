@@ -1,0 +1,9 @@
+{
+    "actorSpecification": 1,
+    "name": "rebirth-failed-requests",
+    "title": "Rebirth failed requests",
+    "version": "0.0",
+    "input": "../INPUT_SCHEMA.json",
+    "dockerfile": "../Dockerfile",
+    "output": "./output_schema.json"
+}
